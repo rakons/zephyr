@@ -895,6 +895,23 @@ int dns_resolve_cancel_with_name(struct dns_resolve_context *ctx,
 				 enum dns_query_type query_type);
 
 /**
+ * @brief Cancel the pending DNS query started with this callback data.
+ *
+ * @details Every mDNS query has id 0, so two pending queries of one name
+ * share the id and the name: those do not tell them apart. The callback data
+ * of each pending query is its own.
+ *
+ * @param ctx DNS context
+ * @param dns_id DNS id of the pending query
+ * @param user_data The user_data given to dns_resolve_name() for the query
+ *
+ * @return 0 if ok, <0 if error.
+ */
+int dns_resolve_cancel_with_user_data(struct dns_resolve_context *ctx,
+				      uint16_t dns_id,
+				      const void *user_data);
+
+/**
  * @brief Resolve DNS name.
  *
  * @details This function can be used to resolve e.g., IPv4 or IPv6 address.
